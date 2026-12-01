@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOWNSHOP - Cửa hàng trực tuyến</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="SOWNSHOP">
+      <span class="brand-mark">S</span>
+      <span>SOWNSHOP</span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <button class="nav-link active" data-view="home">Trang chủ</button>
+      <button class="nav-link" data-view="shop">Cửa hàng</button>
+      <button class="nav-link" data-view="wishlist">Yêu thích</button>
+      <button class="nav-link admin-only" data-view="admin" hidden>Quản lý</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Tìm kiếm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+      </button>
+      <button class="icon-button" id="accountToggle" aria-label="Tài khoản">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-4.2 3.3-6 8-6s7.3 1.8 8 6"></path></svg>
+      </button>
+      <button class="icon-button cart-button" id="cartToggle" aria-label="Giỏ hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="avatar" id="avatarButton" aria-label="Tài khoản">TK</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view active">
+      <section class="hero">
+        <div class="hero-slides" id="heroSlides">
+          <article class="hero-slide active" data-slide="0">
+            <div class="hero-content">
+              <span class="eyebrow">ƯU Đãi PHIÊN MỚI</span>
+              <h1>Phong cách<br>định nghĩa bạn</h1>
+              <p>Khám phá những thiết kế tinh tế, chất liệu bền đẹp và tiện dụng cho mọi khoảnh khắc.</p>
+              <button class="primary-button" data-home-shop>Mua sắm ngay <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Giày thể thao nổi bật">
+            </div>
+          </article>
+          <article class="hero-slide" data-slide="1">
+            <div class="hero-content">
+              <span class="eyebrow">ĐỒNG HỒ CAO CẤP</span>
+              <h1>Nâng tầm<br>cá tính riêng</h1>
+              <p>Thiết kế tối giản, bền bỉ và sang trọng cho mọi outfit hằng ngày.</p>
+              <button class="primary-button" data-home-shop>Khám phá ngay <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Đồng hồ cao cấp">
+            </div>
+          </article>
+          <article class="hero-slide" data-slide="2">
+            <div class="hero-content">
+              <span class="eyebrow">PHỤ KIỆN ĐƯỢC YÊU THÍCH</span>
+              <h1>Điểm chạm<br>hoàn hảo</h1>
+              <p>Hoàn thiện phong cách với phụ kiện trẻ trung và chất lượng.</p>
+              <button class="primary-button" data-home-shop>Mua ngay <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85" alt="Phụ kiện thời trang">
+            </div>
+          </article>
+        </div>
+        <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Banner trước">‹</button>
+        <button class="hero-arrow hero-next" id="heroNext" aria-label="Banner tiếp">›</button>
+        <div class="hero-dots" id="heroDots">
+          <button class="active" data-slide-dot="0" aria-label="Banner 1"></button>
+          <button data-slide-dot="1" aria-label="Banner 2"></button>
+          <button data-slide-dot="2" aria-label="Banner 3"></button>
+        </div>
+      </section>
+
+      <section class="home-featured">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ĐƯỢC YÊU THÍCH NHẤT</span>
+            <h2>Sản phẩm bán chạy</h2>
+          </div>
+          <button class="text-button" id="homeViewAll">Xem tất cả <span>→</span></button>
+        </div>
+        <div class="product-grid" id="bestSellerGrid"></div>
+      </section>
+    </section>
+
+    <section id="shopView" class="view">
+      <section class="catalog" id="catalog">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">KHÁM PHÁ</span>
+            <h2>Sản phẩm nổi bật</h2>
+          </div>
+          <button class="text-button" id="viewAllButton">Xem tất cả <span>→</span></button>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="category-tabs" id="categoryTabs">
+            <button class="category-tab active" data-category="Tất cả">Tất cả</button>
+            <button class="category-tab" data-category="Giày">Giày</button>
+            <button class="category-tab" data-category="Đồng hồ">Đồng hồ</button>
+            <button class="category-tab" data-category="Túi xách">Túi xách</button>
+            <button class="category-tab" data-category="Phụ kiện">Phụ kiện</button>
+          </div>
+          <div class="search-field" id="searchField">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+            <input type="search" id="searchInput" placeholder="Tìm sản phẩm...">
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>Không tìm thấy sản phẩm phù hợp.</span>
+        </div>
+      </section>
+    </section>
+
+    <section id="detailView" class="view">
+      <div class="detail-container" id="detailContainer"></div>
+    </section>
+
+    <section id="wishlistView" class="view">
+      <div class="page-container">
+        <div class="section-heading">
+          <div><span class="eyebrow">BỘ SƯU TẬP CỦA BẠN</span><h2>Sản phẩm yêu thích</h2></div>
+        </div>
+        <div class="product-grid" id="wishlistGrid"></div>
+        <div class="empty-state" id="wishlistEmpty">Bạn chưa có sản phẩm yêu thích.</div>
+      </div>
+    </section>
+
+    <section id="adminView" class="view">
+      <aside class="admin-sidebar">
+        <div class="admin-brand"><strong>SOWNSHOP</strong><div>Không gian mua sắm<br>trực tuyến<br>hiện đại</div></div>
+        <div class="admin-menu-title" id="adminMenuTitle">MENU QUẢN TRỊ</div>
+        <nav class="admin-menu" id="adminMenu" aria-label="Điều hướng quản lý"></nav>
+        <button class="admin-back-home" id="adminBackHome"><span>←</span> Quay lại trang chủ</button>
+      </aside>
+
+      <div class="admin-content" id="adminContent">
+        <div class="admin-title-row">
+          <div>
+            <span class="admin-breadcrumb">DANH MỤC SẢN PHẨM</span>
+            <h1>Quản lý kho sản phẩm</h1>
+            <p><span id="adminProductCount">100</span> sản phẩm • <span id="adminStockCount">0</span> món trong kho</p>
+          </div>
+          <button class="admin-add-button" id="addProductButton">+ &nbsp; Thêm sản phẩm mới</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <select id="adminCategoryFilter" aria-label="Lọc danh mục">
+            <option value="Tất cả">Tất cả thể loại</option>
+            <option value="Giày">Giày</option>
+            <option value="Đồng hồ">Đồng hồ</option>
+            <option value="Túi xách">Túi xách</option>
+            <option value="Phụ kiện">Phụ kiện</option>
+          </select>
+          <select id="adminSortFilter" aria-label="Sắp xếp">
+            <option value="newest">Phổ biến nhất</option>
+            <option value="priceAsc">Giá thấp đến cao</option>
+            <option value="priceDesc">Giá cao đến thấp</option>
+          </select>
+          <span class="admin-result-count" id="adminResultCount">11 sản phẩm</span>
+        </div>
+
+        <div class="admin-book-grid" id="adminTableBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng">
+    <div class="drawer-header">
+      <h2>Giỏ hàng <span id="drawerCount">(0)</span></h2>
+      <button class="icon-button" id="closeCart" aria-label="Đóng">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="subtotal"><span>Tạm tính</span><strong id="cartSubtotal">0 ₫</strong></div>
+      <button class="checkout-button" id="checkoutButton">Thanh toán</button>
+    </div>
+  </aside>
+
+  <div class="account-menu" id="accountMenu">
+    <div id="accountSignedOut">
+      <strong>Tài khoản</strong>
+      <p>Đăng nhập để lưu giỏ hàng và sản phẩm yêu thích.</p>
+      <button class="primary-button full-width" id="openAuthModal">Đăng nhập / Đăng ký</button>
+    </div>
+    <div id="accountSignedIn" hidden>
+      <strong id="accountName">Khách hàng</strong>
+      <span id="accountRole" class="account-role">Khách hàng</span>
+      <button class="account-menu-item" data-menu-view="wishlist">Sản phẩm yêu thích</button>
+      <button class="account-menu-item" id="accountAdminButton" hidden data-menu-view="admin">Quản trị cửa hàng</button>
+      <button class="account-menu-item logout" id="logoutButton">Đăng xuất</button>
+    </div>
+  </div>
+
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-card auth-card">
+      <div class="modal-header">
+        <h2 id="authTitle">Chào mừng đến SOWNSHOP</h2>
+        <button class="icon-button" id="closeAuthModal" aria-label="Đóng">×</button>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Đăng nhập</button>
+        <button class="auth-tab" data-auth-tab="register">Đăng ký</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label>Email<input type="email" id="loginEmail" required placeholder="name@example.com"></label>
+        <label>Mật khẩu<input type="password" id="loginPassword" required minlength="6" placeholder="Ít nhất 6 ký tự"></label>
+        <button type="submit" class="primary-button full-width">Đăng nhập</button>
+        <div class="demo-accounts">
+          <span>Tài khoản demo</span>
+          <button type="button" class="demo-account" data-demo-email="admin@sownshop.vn" data-demo-password="admin123">
+            <strong>Quản trị viên</strong><small>admin@sownshop.vn</small>
+          </button>
+          <button type="button" class="demo-account" data-demo-email="staff@sownshop.vn" data-demo-password="staff123">
+            <strong>Nhân viên</strong><small>staff@sownshop.vn</small>
+          </button>
+          <button type="button" class="demo-account" data-demo-email="customer@sownshop.vn" data-demo-password="customer123">
+            <strong>Khách hàng</strong><small>customer@sownshop.vn</small>
+          </button>
+        </div>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label>Họ và tên<input type="text" id="registerName" required></label>
+        <label>Email<input type="email" id="registerEmail" required placeholder="name@example.com"></label>
+        <label>Mật khẩu<input type="password" id="registerPassword" required minlength="6"></label>
+        <button type="submit" class="primary-button full-width">Tạo tài khoản</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="productModalTitle">Thêm sản phẩm</h2>
+        <button class="icon-button" id="closeModal" aria-label="Đóng">×</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <label>Tên sản phẩm<input type="text" id="productName" required></label>
+        <div class="form-row">
+          <label>Danh mục
+            <select id="productCategory" required>
+              <option>Giày</option><option>Đồng hồ</option><option>Túi xách</option><option>Phụ kiện</option>
+              <option value="__new_category__">+ Tạo danh mục mới</option>
+            </select>
+            <input type="text" id="newCategoryName" placeholder="Tên danh mục mới" hidden>
+          </label>
+          <label>Giá (₫)<input type="number" id="productPrice" min="0" required></label>
+        </div>
+        <div class="form-row">
+          <label>Số lượng<input type="number" id="productStock" min="0" required></label>
+          <label>Hình ảnh
+            <input type="file" id="productImageFile" accept="image/*">
+            <input type="hidden" id="productImage">
+          </label>
+        </div>
+        <img id="productImagePreview" class="product-image-preview" alt="Xem trước hình sản phẩm" hidden>
+        <label>Mô tả<textarea id="productDescription" rows="3"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelModal">Hủy</button>
+          <button type="submit" class="primary-button">Lưu sản phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

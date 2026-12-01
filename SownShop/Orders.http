@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:5035
+
+### Sign in as the demo customer
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "customer@sownshop.vn",
+  "password": "customer123"
+}
+
+### Set a one-item cart for checkout (replaces the demo customer's current cart)
+PUT {{baseUrl}}/api/me/cart
+Content-Type: application/json
+
+[
+  {
+    "productId": 1,
+    "quantity": 1
+  }
+]
+
+### Create a completed demo order
+POST {{baseUrl}}/api/me/orders
+
+### Read an order (replace 1 with the order ID returned above)
+GET {{baseUrl}}/api/me/orders/1
+
+### Sign in as the demo administrator
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "admin@sownshop.vn",
+  "password": "admin123"
+}
+
+### Read the revenue report
+GET {{baseUrl}}/api/admin/reports
